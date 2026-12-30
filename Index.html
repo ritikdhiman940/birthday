@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Priyakshi ✨</title>
+
+  <!-- Google Fonts: Playfair Display, Caveat, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-blush: #fdf2f8;
+      --bg-lavender: #ede9fe;
+      --bg-sky: #e0f2fe;
+      --primary: #ec4899;
+      --secondary: #8b5cf6;
+      --text: #334155;
+      --muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-blush), var(--bg-lavender), var(--bg-sky));
+      background-size: 300% 300%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating pastel sparkles */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.15rem;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(105vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    section, header {
+      margin-bottom: 4rem;
+    }
+
+    /* 1. Hero Section */
+    header {
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.75rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fce7f3;
+      color: #be185d;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: #1e293b;
+      margin-bottom: 0.85rem;
+      line-height: 1.2;
+    }
+
+    .editable-name {
+      color: var(--primary);
+      border-bottom: 2px dashed rgba(236, 72, 153, 0.45);
+      padding: 0 0.25rem;
+      cursor: text;
+      outline: none;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .editable-name:focus {
+      background: rgba(252, 231, 243, 0.6);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.85rem;
+    }
+
+    .time-box {
+      background: #ffffff;
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
+      min-width: 78px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .time-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--secondary);
+      border: 2px solid #ddd6fe;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: #f5f3ff;
+      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.95rem;
+      text-align: center;
+      margin-bottom: 0.4rem;
+      color: #1e293b;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* 2. Interactive Flip Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 195px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .flip-front {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid #ffffff;
+    }
+
+    .flip-front .icon {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .flip-front h3 {
+      font-size: 1.08rem;
+      color: #1e293b;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #fce7f3, #ede9fe);
+      transform: rotateY(180deg);
+      font-size: 0.94rem;
+      color: #334155;
+      border: 1px solid #f5d0fe;
+    }
+
+    /* 3. Our Virtual Vibe Board (Photo-Free) */
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .vibe-card {
+      padding: 2.2rem 1.35rem 1.75rem;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(139, 92, 246, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .vibe-card:nth-child(1) {
+      background: linear-gradient(145deg, #fff1f2, #fce7f3);
+      transform: rotate(-2deg);
+    }
+
+    .vibe-card:nth-child(2) {
+      background: linear-gradient(145deg, #f5f3ff, #ede9fe);
+      transform: rotate(1.5deg);
+    }
+
+    .vibe-card:nth-child(3) {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      transform: rotate(-1.5deg);
+    }
+
+    .vibe-card:hover {
+      transform: scale(1.04) rotate(0deg);
+      box-shadow: 0 18px 36px rgba(139, 92, 246, 0.14);
+    }
+
+    .vibe-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    .vibe-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem;
+      color: #1e293b;
+      margin-bottom: 0.35rem;
+    }
+
+    .vibe-card p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.48rem;
+      color: #475569;
+    }
+
+    /* 4. Interactive Birthday Cake */
+    .cake-section {
+      text-align: center;
+      background: var(--card-bg);
+      padding: 2.75rem 1.5rem;
+      border-radius: 28px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .cake {
+      position: relative;
+      width: 180px;
+      height: 135px;
+      margin: 2.5rem auto 1.6rem;
+    }
+
+    .tier {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px 12px 6px 6px;
+    }
+
+    .tier-bottom {
+      width: 170px;
+      height: 60px;
+      background: linear-gradient(#fbcfe8, #f472b6);
+    }
+
+    .tier-top {
+      width: 120px;
+      height: 45px;
+      bottom: 58px;
+      background: linear-gradient(#fef3c7, #fde68a);
+    }
+
+    .candles {
+      position: absolute;
+      bottom: 102px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+    }
+
+    .candle {
+      width: 10px;
+      height: 30px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #c084fc 4px, #c084fc 8px);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .flame {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(circle at bottom, #fff7ed, #f59e0b, #ef4444);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flicker 0.15s infinite alternate;
+      cursor: pointer;
+    }
+
+    .flame.out {
+      display: none;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(0.9, 1.1); }
+    }
+
+    /* 5. A Little Note for You */
+    .letter-box {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .envelope-btn {
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      color: #be185d;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.15);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .envelope-btn:hover {
+      transform: scale(1.03);
+      background: #fff1f2;
+    }
+
+    .letter-content {
+      display: none;
+      margin-top: 1.5rem;
+      background: #fffdf9;
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: left;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      border: 1px solid #fce7f3;
+      animation: fadeIn 0.55s ease;
+    }
+
+    .letter-content.open {
+      display: block;
+    }
+
+    .letter-content p {
+      margin-bottom: 1rem;
+      color: #334155;
+      font-size: 0.98rem;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: var(--primary);
+      text-align: right;
+      margin-top: 1.25rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating pastel sparkles -->
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="container">
+    <!-- 1. Hero Section -->
+    <header>
+      <div class="badge">1st January • New Year, New Chapter</div>
+      <h1>
+        Happy Birthday,<br />
+        <span class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Priyakshi</span>!
+      </h1>
+      <p class="subtitle">
+        It's kinda funny that we've never actually met in person and only hang out on video calls, yet you've easily become someone I really look forward to talking to. Made this small page just to wish you a really good day.
+      </p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+        <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Mins</span></div>
+        <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Secs</span></div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn" onclick="celebrate()">🎉 Celebrate Now</button>
+        <button class="btn btn-secondary" id="chimeBtn" onclick="toggleChime()">🔊 Chime: Off</button>
+      </div>
+    </header>
+
+    <!-- 2. Flip Cards -->
+    <section>
+      <h2 class="section-title">A Few Honest Things</h2>
+      <p class="section-desc">Tap each card to flip it over</p>
+      <div class="cards-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="icon">📹</div>
+              <h3>Good Video Calls</h3>
+            </div>
+            <div class="flip-back">
+              Our calls always make the day feel a little lighter, and somehow the time just disappears once we start talking.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="icon">✨</div>
+              <h3>Easy Energy</h3>
+            </div>
+            <div class="flip-back">
+              You don't meet many people you can just talk to naturally through a screen, and with you it never feels forced.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="icon">🎆</div>
+              <h3>1st Jan Birthday</h3>
+            </div>
+            <div class="flip-back">
+              Having your birthday right when a whole new year starts is honestly pretty cool—fresh start and cake on the same day.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Our Virtual Vibe Board (Photo-Free) -->
+    <section>
+      <h2 class="section-title">Our Virtual Vibe Board</h2>
+      <p class="section-desc">No photos needed—just a few things that sum up our friendship</p>
+      <div class="vibe-grid">
+        <div class="vibe-card">
+          <div class="vibe-emoji">🌙</div>
+          <h3>Midnight Chats</h3>
+          <p>talking about literally everything until way too late</p>
+        </div>
+        <div class="vibe-card">
+          <div class="vibe-emoji">😂</div>
+          <h3>Random Laughs</h3>
+          <p>the kind that make the whole call worth it</p>
+        </div>
+        <div class="vibe-card">
+          <div class="vibe-emoji">🥂</div>
+          <h3>2027 Wishlist</h3>
+          <p>more good calls, good days, and maybe meeting irl someday</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Birthday Cake -->
+    <section class="cake-section">
+      <h2 class="section-title">Make a Birthday Wish</h2>
+      <p class="section-desc" id="wishText">Since I can't pass you a real cake over video call, tap each candle to blow it out!</p>
+      <div class="cake">
+        <div class="candles">
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+        </div>
+        <div class="tier tier-top"></div>
+        <div class="tier tier-bottom"></div>
+      </div>
+      <button class="btn" onclick="relightCandles()" style="font-size: 0.85rem; padding: 0.65rem 1.35rem;">Relight Candles</button>
+    </section>
+
+    <!-- 5. A Little Note for You -->
+    <section class="letter-box">
+      <h2 class="section-title">A Little Note for You</h2>
+      <p class="section-desc">Open when you're ready</p>
+      <button class="envelope-btn" onclick="toggleLetter()">💌 Open Birthday Note</button>
+      <div class="letter-content" id="letterContent">
+        <p>Hey Priyakshi,</p>
+        <p>Happy Birthday and Happy New Year! It's kind of wild that we still haven't met in real life, and yet our random video calls have turned you into a really good friend I'm genuinely glad to have around.</p>
+        <p>I hope 2027 treats you kindly—with plenty of peace, good laughs, fun plans, and things that actually make you happy. Whenever you're free, let's hop on a call to celebrate a bit properly.</p>
+        <p>Hope you have a really nice birthday today.</p>
+        <div class="signature">— Ritik</div>
+      </div>
+    </section>
+
+    <footer>
+      Made with good vibes for Priyakshi ✨
+    </footer>
+  </div>
+
+  <script>
+    // 1. Floating pastel sparkles
+    const sparklesContainer = document.getElementById('sparkles');
+    const sparkleIcons = ['✨', '💖', '🌸', '🎉', '⭐'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (8 + Math.random() * 10) + 's';
+      el.style.animationDelay = (-Math.random() * 12) + 's';
+      sparklesContainer.appendChild(el);
+    }
+
+    // 2. Live countdown to January 1, 2027 00:00:00
+    const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 3. Confetti celebration
+    function celebrate() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 95,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#f9a8d4', '#ddd6fe', '#bae6fd', '#fde68a', '#f472b6']
+        });
+      }
+    }
+
+    // 4. Gentle ambient chime toggle using Web Audio API
+    let audioCtx = null;
+    let chimeInterval = null;
+    let isChimeOn = false;
+    const chimeNotes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+
+    function playChimeNote() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(
+          chimeNotes[Math.floor(Math.random() * chimeNotes.length)],
+          audioCtx.currentTime
+        );
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.9);
+      } catch (err) {
+        // Ignore if browser blocks autoplay audio
+      }
+    }
+
+    function toggleChime() {
+      const btn = document.getElementById('chimeBtn');
+      isChimeOn = !isChimeOn;
+      if (isChimeOn) {
+        btn.textContent = '🔊 Chime: On';
+        playChimeNote();
+        chimeInterval = setInterval(playChimeNote, 2400);
+      } else {
+        btn.textContent = '🔊 Chime: Off';
+        if (chimeInterval) {
+          clearInterval(chimeInterval);
+          chimeInterval = null;
+        }
+      }
+    }
+
+    // 5. Interactive Birthday Cake candles
+    function blowCandle(el) {
+      const flame = el.querySelector('.flame');
+      if (!flame || flame.classList.contains('out')) return;
+      flame.classList.add('out');
+      const remaining = document.querySelectorAll('.flame:not(.out)').length;
+      if (remaining === 0) {
+        document.getElementById('wishText').textContent = 'Wish locked in for 2027 ✨ Happy Birthday, Priyakshi!';
+        celebrate();
+      }
+    }
+
+    function relightCandles() {
+      document.querySelectorAll('.flame').forEach((f) => f.classList.remove('out'));
+      document.getElementById('wishText').textContent = "Since I can't pass you a real cake over video call, tap each candle to blow it out!";
+    }
+
+    // 6. Toggle birthday note letter
+    function toggleLetter() {
+      const letter = document.getElementById('letterContent');
+      letter.classList.toggle('open');
+      if (letter.classList.contains('open')) {
+        celebrate();
+      }
+    }
+  </script>
+</body>
+</html>
